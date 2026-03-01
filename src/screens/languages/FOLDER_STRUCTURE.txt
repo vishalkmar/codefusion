@@ -1,0 +1,212 @@
+═══════════════════════════════════════════════════════════════
+           CODEFUSION - COMPLETE FOLDER STRUCTURE
+═══════════════════════════════════════════════════════════════
+
+PROJECT ROOT:
+src/screens/
+│
+├── MainScreen.jsx .......................... Main navigation screen
+├── appMainScreens/
+│   ├── index.js
+│   ├── ExploreScreen.jsx ................... Category selection
+│   ├── SystemLanguagesScreen.jsx .......... List of system languages
+│   ├── WebLanguagesScreen.jsx ............. List of web languages
+│   ├── MobileLanguagesScreen.jsx .......... List of mobile languages
+│   ├── AILanguagesScreen.jsx .............. List of AI/ML languages
+│   ├── ScriptingLanguagesScreen.jsx ....... List of scripting languages
+│   ├── DatabaseLanguagesScreen.jsx ........ List of database languages
+│   ├── LanguageActionScreen.jsx ........... 3 circular options (Learn/Practice/Code)
+│   ├── LanguageDetailScreen.jsx ........... (Legacy - can be removed)
+│   └── TechIcons.js ........................ Language details & icons
+│
+└── languages/
+    ├── STRUCTURE_GUIDE.md ................. How the structure works
+    ├── QUICK_START_GUIDE.md ............... How to add new languages
+    ├── README.md ........................... Structure overview
+    ├── index.js ............................ Export all language screens
+    │
+    ├── c/
+    │   ├── data.js ......................... C language data (chapters, topics, questions)
+    │   ├── LearnScreen.jsx ................. C learning interface
+    │   ├── PracticeScreen.jsx .............. C practice interface
+    │   └── CodeEditorScreen.jsx ............ C code editor
+    │
+    ├── javascript/
+    │   ├── data.js ......................... JavaScript language data (TODO)
+    │   ├── LearnScreen.jsx ................. (TODO)
+    │   ├── PracticeScreen.jsx .............. (TODO)
+    │   └── CodeEditorScreen.jsx ............ (TODO)
+    │
+    ├── python/
+    │   ├── data.js ......................... (TODO)
+    │   ├── LearnScreen.jsx ................. (TODO)
+    │   ├── PracticeScreen.jsx .............. (TODO)
+    │   └── CodeEditorScreen.jsx ............ (TODO)
+    │
+    ├── typescript/
+    │   ├── data.js ......................... (TODO)
+    │   ├── LearnScreen.jsx ................. (TODO)
+    │   ├── PracticeScreen.jsx .............. (TODO)
+    │   └── CodeEditorScreen.jsx ............ (TODO)
+    │
+    ├── ruby/
+    │   ├── data.js ......................... (TODO)
+    │   ├── LearnScreen.jsx ................. (TODO)
+    │   ├── PracticeScreen.jsx .............. (TODO)
+    │   └── CodeEditorScreen.jsx ............ (TODO)
+    │
+    ├── java/
+    │   ├── data.js ......................... (TODO)
+    │   ├── LearnScreen.jsx ................. (TODO)
+    │   ├── PracticeScreen.jsx .............. (TODO)
+    │   └── CodeEditorScreen.jsx ............ (TODO)
+    │
+    ├── go/
+    │   ├── data.js ......................... (TODO)
+    │   ├── LearnScreen.jsx ................. (TODO)
+    │   ├── PracticeScreen.jsx .............. (TODO)
+    │   └── CodeEditorScreen.jsx ............ (TODO)
+    │
+    ├── csharp/
+    │   ├── data.js ......................... (TODO)
+    │   ├── LearnScreen.jsx ................. (TODO)
+    │   ├── PracticeScreen.jsx .............. (TODO)
+    │   └── CodeEditorScreen.jsx ............ (TODO)
+    │
+    ├── cpp/
+    │   ├── data.js ......................... (TODO)
+    │   ├── LearnScreen.jsx ................. (TODO)
+    │   ├── PracticeScreen.jsx .............. (TODO)
+    │   └── CodeEditorScreen.jsx ............ (TODO)
+    │
+    ├── objectivec/
+    │   ├── data.js ......................... (TODO)
+    │   ├── LearnScreen.jsx ................. (TODO)
+    │   ├── PracticeScreen.jsx .............. (TODO)
+    │   └── CodeEditorScreen.jsx ............ (TODO)
+    │
+    ├── PHP, R, Julia, MATLAB, Bash, PowerShell, SQL, etc.
+    │   (Same structure for each language)
+    │
+    └── ... (More languages to come)
+
+═══════════════════════════════════════════════════════════════
+
+SCREEN FLOW DIAGRAM:
+═══════════════════════════════════════════════════════════════
+
+┌─────────────────┐
+│  MainScreen     │  Welcome → Get Started → Explore
+└────────┬────────┘
+         │
+         ↓
+┌─────────────────┐
+│ ExploreScreen   │  Categories: System, Web, Mobile, AI, etc.
+└────────┬────────┘
+         │ (Select Category)
+         ↓
+┌──────────────────────────────┐
+│ CategoryScreen               │  System: C, C++, Rust, Assembly, Go
+│ (System/Web/Mobile/etc)      │  Web: JavaScript, TypeScript, PHP, Python, etc.
+└────────┬─────────────────────┘
+         │ (Select Language)
+         ↓
+┌──────────────────────────────┐
+│ LanguageActionScreen         │  3 Circular Options:
+│ (Learn/Practice/Editor)      │  📚 Learn | 🔨 Practice | 💻 Code
+└────┬─────────────┬──────────┬┘
+     │             │          │
+  Click        Click        Click
+   Learn      Practice       Code
+     │             │          │
+     ↓             ↓          ↓
+  Learning    Practice    Code Editor
+  Screen      Screen      Screen
+     │             │          │
+  Topics       Questions   Write Code
+  (Expand)    (Expand)    Run/Reset
+
+═══════════════════════════════════════════════════════════════
+
+EACH LANGUAGE FOLDER STRUCTURE:
+
+languages/[language_id]/
+├── data.js
+│   └── Exports: [LANGUAGE]LanguageData
+│       ├── learn.chapters[] 
+│       │   └── topics[] (Title, Description, Content)
+│       └── practice.chapters[]
+│           └── questions[] (Title, Difficulty Level)
+│
+├── LearnScreen.jsx
+│   └── Displays expandable chapters from data.js
+│       User can expand each chapter to see topics
+│       Back button returns to LanguageActionScreen
+│
+├── PracticeScreen.jsx
+│   └── Displays expandable categories from data.js
+│       User can expand each category to see questions
+│       Back button returns to LanguageActionScreen
+│
+└── CodeEditorScreen.jsx
+    └── Code editor interface
+        - Default code snippet for that language
+        - Run button (calls backend for execution)
+        - Reset button (restores default code)
+        - Back button returns to LanguageActionScreen
+
+═══════════════════════════════════════════════════════════════
+
+BACK BUTTON IMPLEMENTATION:
+
+Every screen (LearnScreen, PracticeScreen, CodeEditorScreen)
+has BackHandler implementation:
+
+✓ Android hardware back button works
+✓ Returns to LanguageActionScreen
+✓ State properly maintained
+✓ No data loss during navigation
+
+Hierarchy:
+MainScreen
+  → ExploreScreen
+    → CategoryScreen
+      → LanguageActionScreen (Action view)
+        → LearnScreen (Learn view)
+          ← Back to LanguageActionScreen
+        → PracticeScreen (Practice view)
+          ← Back to LanguageActionScreen
+        → CodeEditorScreen (Code view)
+          ← Back to LanguageActionScreen
+      ← Back to ExploreScreen
+    ← Back to MainScreen
+
+═══════════════════════════════════════════════════════════════
+
+TOTAL FILES NEEDED:
+
+✓ DONE:
+  - MainScreen.jsx
+  - AppMainScreens/* (except LanguageDetailScreen)
+  - languages/c/* (4 files)
+  - languages/javascript/data.js
+  - Documentation files (3 files)
+
+TODO - For each remaining language (20+ languages):
+  - data.js
+  - LearnScreen.jsx
+  - PracticeScreen.jsx
+  - CodeEditorScreen.jsx
+
+═══════════════════════════════════════════════════════════════
+
+QUICK REFERENCE - Language IDs:
+
+System:     c, cpp, rust, assembly, go
+Web:        javascript, typescript, php, python, csharp, ruby
+Mobile:     kotlin, java, swift, dart, objectivec
+AI/ML:      pythonml, r, julia, matlab, lisp
+Scripting:  bash, powershell
+Database:   sql, fundamentalsdb
+
+═══════════════════════════════════════════════════════════════
