@@ -9,22 +9,38 @@ import {
   BackHandler,
 } from 'react-native';
 import { CLanguageData } from './data';
+import ProblemDetailScreen from './ProblemDetailScreen';
 
 const CPracticeScreen = ({ onBack }) => {
   const [expandedCategory, setExpandedCategory] = useState(null);
+  const [selectedProblem, setSelectedProblem] = useState(null);
 
   // Handle Android back button
   useEffect(() => {
     const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (selectedProblem) {
+        setSelectedProblem(null);
+        return true;
+      }
       onBack && onBack();
       return true;
     });
     return () => backHandler.remove();
-  }, [onBack]);
+  }, [onBack, selectedProblem]);
 
   const toggleCategory = (categoryId) => {
     setExpandedCategory(expandedCategory === categoryId ? null : categoryId);
   };
+
+  // If a problem is selected, show the detail screen
+  if (selectedProblem) {
+    return (
+      <ProblemDetailScreen
+        problem={selectedProblem}
+        onBack={() => setSelectedProblem(null)}
+      />
+    );
+  }
 
   return (
     <SafeAreaView style={styles.container}>
@@ -40,58 +56,54 @@ const CPracticeScreen = ({ onBack }) => {
 
         {/* Categories List */}
         <View style={styles.categoriesContainer}>
-          {CLanguageData.practice.chapters.map((chapter) => (
-            <View key={chapter.id} style={styles.categoryCard}>
-              {/* Category Header */}
-              <TouchableOpacity
-                style={styles.categoryHeader}
-                onPress={() => toggleCategory(chapter.id)}
-              >
-                <View style={styles.categoryInfo}>
-                  <Text style={styles.categoryTitle}>{chapter.title}</Text>
-                  <Text style={styles.categoryDesc}>{chapter.description}</Text>
-                  <Text style={styles.questionCount}>❓ {chapter.questionCount} Questions</Text>
-                </View>
-                <Text style={[styles.arrow, { transform: [{ rotate: expandedCategory === chapter.id ? '180deg' : '0deg' }] }]}>
-                  ⌄
-                </Text>
-              </TouchableOpacity>
+          {CLanguageData?.practice?.chapters && CLanguageData.practice.chapters.map((chapter) => {
+            // Safety check
+            if (!chapter || !chapter.id || !chapter.title) {
+              return null;
+            }
+            return (
+              <View key={chapter.id} style={styles.categoryCard}>
+                {/* Category Header */}
+                <TouchableOpacity
+                  style={styles.categoryHeader}
+                  onPress={() => toggleCategory(chapter.id)}
+                >
+                  <View style={styles.categoryInfo}>
+                    <Text style={styles.categoryTitle}>{chapter.title}</Text>
+                    <Text style={styles.categoryDesc}>{chapter.description}</Text>
+                    <Text style={styles.questionCount}>❓ {chapter.problems ? chapter.problems.length : 0} Problems</Text>
+                  </View>
+                  <Text style={[styles.arrow, { transform: [{ rotate: expandedCategory === chapter.id ? '180deg' : '0deg' }] }]}>
+                    ⌄
+                  </Text>
+                </TouchableOpacity>
 
-              {/* Questions List - Expandable */}
-              {expandedCategory === chapter.id && (
-                <View style={styles.questionsList}>
-                  {chapter.questions.map((question, index) => (
-                    <TouchableOpacity
-                      key={question.id}
-                      style={[
-                        styles.questionItem,
-                        index === chapter.questions.length - 1 && { borderBottomWidth: 0 },
-                      ]}
-                    >
-                      <View style={styles.questionContent}>
-                        <Text style={styles.questionTitle}>{question.title}</Text>
-                        <View style={styles.difficultyBadge}>
-                          <Text style={[
-                            styles.difficultyText,
-                            {
-                              color: question.difficulty === 'Easy'
-                                ? '#10B981'
-                                : question.difficulty === 'Medium'
-                                ? '#F59E0B'
-                                : '#EF4444',
-                            },
-                          ]}>
-                            {question.difficulty}
-                          </Text>
+                {/* Problems List - Expandable */}
+                {expandedCategory === chapter.id && (
+                  <View style={styles.questionsList}>
+                    {chapter.problems && chapter.problems.map((problem, index) => (
+                      <TouchableOpacity
+                        key={problem.id}
+                        onPress={() => setSelectedProblem(problem)}
+                        style={[
+                          styles.questionItem,
+                          index === chapter.problems.length - 1 && { borderBottomWidth: 0 },
+                        ]}
+                      >
+                        <View style={styles.questionContent}>
+                          <View style={styles.problemNumberBadge}>
+                            <Text style={styles.problemNumber}>{index + 1}</Text>
+                          </View>
+                          <Text style={styles.questionTitle} numberOfLines={2}>{problem.title}</Text>
                         </View>
-                      </View>
-                      <Text style={styles.questionArrow}>›</Text>
-                    </TouchableOpacity>
-                  ))}
-                </View>
-              )}
-            </View>
-          ))}
+                        <Text style={styles.questionArrow}>›</Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                )}
+              </View>
+            );
+          })}
         </View>
 
         <View style={styles.bottomSpacer} />
@@ -193,12 +205,29 @@ const styles = StyleSheet.create({
   },
   questionContent: {
     flex: 1,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+  },
+  problemNumberBadge: {
+    width: 28,
+    height: 28,
+    backgroundColor: '#E0E7FF',
+    borderRadius: 6,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 10,
+  },
+  problemNumber: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#0052CC',
   },
   questionTitle: {
     fontSize: 13,
     fontWeight: '700',
     color: '#1a1a1a',
     marginBottom: 6,
+    flex: 1,
   },
   difficultyBadge: {
     alignSelf: 'flex-start',

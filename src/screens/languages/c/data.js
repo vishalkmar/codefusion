@@ -105,6 +105,35 @@ import { functionsChapter5 } from './FunctionsChapters/chapter5.js';
 import { functionsChapter6 } from './FunctionsChapters/chapter6.js';
 import { functionsChapter7 } from './FunctionsChapters/chapter7.js';
 
+// Import If-Else Practice Problems
+import { allIfElseProblems } from './PracticeScreen/If_Else/index.js';
+
+// Import Switch-Case Practice Problems
+import { allSwitchCaseProblems } from './PracticeScreen/Switch_Case/index.js';
+
+// Import Array Practice Problems
+import { allArrayProblems } from './PracticeScreen/Array/index.js';
+
+// Import Strings Practice Problems
+import { allStringProblems } from './PracticeScreen/Strings/index.js';
+
+// Import Loops Practice Problems
+import { allLoopProblems } from './PracticeScreen/Loops/index.js';
+
+// Import Structures Practice Problems
+import { allStructureProblems } from './PracticeScreen/Structures/index.js';
+
+// Import Matrix Practice Problems
+import { allMatrixProblems } from './PracticeScreen/Matrix/index.js';
+
+// Import Functions Practice Problems
+import { allFunctionProblems } from './PracticeScreen/Functions/index.js';
+
+// Import Basic Problems Practice
+import { allBasicProblems } from './PracticeScreen/BasicProblems/index.js';
+
+import {allPointerProblems} from './PracticeScreen/Pointers/index.js';
+
 export const CLanguageData = {
   learn: {
     chapters: [
@@ -287,6 +316,70 @@ export const CLanguageData = {
       },
       
      
+    ]
+  },
+  practice: {
+    chapters: [
+      {
+        id: 'basic_problems',
+        title: 'Basic Problems - 30 Fundamental Questions',
+        description: 'Master fundamental C programming with 30 basic problems covering input/output, arithmetic, comparisons, and conditional logic',
+        problems: allBasicProblems
+      },
+      {
+        id: 'if_else_problems',
+        title: 'If-Else Statements - 50 Practice Problems',
+        description: 'Master decision-making with 50 comprehensive if-else problems covering basic conditions to complex real-world applications',
+        problems: allIfElseProblems
+      },
+      {
+        id: 'switch_case_problems',
+        title: 'Switch-Case Statements - 10 Intermediate Problems',
+        description: 'Master switch-case logic with 10 intermediate problems covering menu systems, nested switches, and real-world applications',
+        problems: allSwitchCaseProblems
+      },
+      {
+        id: 'array_problems',
+        title: 'Array Operations - 35 Comprehensive Problems',
+        description: 'Master array manipulation from basic operations to advanced algorithms (sorting, searching, optimization)',
+        problems: allArrayProblems
+      },
+      {
+        id: 'strings_problems',
+        title: 'String Manipulation - 40 Complete Problems',
+        description: 'Master string operations from basic manipulation to advanced algorithms (palindromes, anagrams, parsing)',
+        problems: allStringProblems
+      },
+      {
+        id: 'loops_problems',
+        title: 'Loops & Iteration - 40 Comprehensive Problems',
+        description: 'Master loop patterns from basic iteration to complex patterns, series, and number algorithms',
+        problems: allLoopProblems
+      },
+      {
+        id: 'functions_problems',
+        title: 'Functions - 30 Comprehensive Problems',
+        description: 'Master function declaration, parameters, return values, recursion, pointers, and advanced function patterns',
+        problems: allFunctionProblems
+      },
+      {
+        id: 'structures_problems',
+        title: 'Structures & Records - 15 In-Depth Problems',
+        description: 'Master structure definitions, nested structures, pointers to structures, and structured data management',
+        problems: allStructureProblems
+      },
+      {
+        id: 'matrix_problems',
+        title: 'Matrix Operations - 30 Advanced Problems',
+        description: 'Master matrix manipulations, transformations, arithmetic operations, and advanced algorithms',
+        problems: allMatrixProblems
+      },
+       {
+        id: 'pointers_problems',
+        title: 'Pointers - 30 Advanced Problems',
+        description: 'Master pointer arithmetic, dynamic memory allocation, and advanced pointer techniques',
+        problems: allPointerProblems
+      }
     ]
   }
 };
